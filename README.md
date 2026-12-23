@@ -7,9 +7,11 @@ Every web release of [Hubs](https://thehubs.gg) adds one signed statement here:
 
 Statements are never edited after they are signed. The first is release `20261106T140852Z-a32e3272dec5`.
 
+This repository moved to this address in December 2026, with its history. The signing key is the same one, so every statement here verifies as before. The app statements from before the move name the old address of the code.
+
 ## App releases
 
-A Mac or Windows release whose encryption library is built from [github.com/AscentsGG/hubs-encryption](https://github.com/AscentsGG/hubs-encryption) adds a signed statement here too, signed with the same key:
+A Mac or Windows release whose encryption library is built from [github.com/Ascent-Collective-LLC/hubs-encryption](https://github.com/Ascent-Collective-LLC/hubs-encryption) adds a signed statement here too, signed with the same key:
 
 - `apps/mac/<version>.json` and `apps/windows/<version>.json` name the release's download and its SHA-256, the commit of hubs-encryption the library was built from, and the library's digests (code digests per architecture for the Mac, the Authenticode digest for Windows).
 - The `.sig` beside each is the Ed25519 signature over its exact bytes, in base64, checked the same way as below.
@@ -26,7 +28,7 @@ MCowBQYDK2VwAyEAqw24MtztP9Gp2UKAhgVIjx4Y+Y0kM8IxpabNhN3K3ks=
 
 ## Check the live site
 
-The checker is in [github.com/AscentsGG/hubs-encryption](https://github.com/AscentsGG/hubs-encryption), which also holds the encryption code. It needs Node 20 or later and nothing else:
+The checker is in [github.com/Ascent-Collective-LLC/hubs-encryption](https://github.com/Ascent-Collective-LLC/hubs-encryption), which also holds the encryption code. It needs Node 20 or later and nothing else:
 
 ```bash
 node tools/check-release.mjs --current
@@ -41,4 +43,4 @@ base64 -d -i releases/<release>.json.sig > sig.bin
 openssl pkeyutl -verify -pubin -inkey release-signing-key.pem -rawin -in releases/<release>.json -sigfile sig.bin
 ```
 
-What a statement covers and what it does not is in [docs/release-fingerprints.md](https://github.com/AscentsGG/hubs-encryption/blob/main/docs/release-fingerprints.md). A mismatch is worth reporting to security@thehubs.gg.
+What a statement covers and what it does not is in [docs/release-fingerprints.md](https://github.com/Ascent-Collective-LLC/hubs-encryption/blob/main/docs/release-fingerprints.md). A mismatch is worth reporting to security@thehubs.gg.
